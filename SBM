@@ -1,0 +1,15 @@
+## 4. Gestion des permissions (Sécurité)
+[cite_start]Les permissions ont été configurées pour respecter la confidentialité des services : 
+* [cite_start]**Lecture seule** : Appliquée à tous les utilisateurs du domaine sur le dossier parent `Documents_Entreprise`.
+* [cite_start]**Dossier RH** : Accès en **lecture/écriture** réservé au groupe "RH". 
+* [cite_start]**Dossier Comptabilité** : Accès en **lecture/écriture** réservé au groupe "Comptabilité". 
+* [cite_start]**Dossier Direction** : Accès en **lecture/écriture** sur l'ensemble des dossiers. 
+
+> [cite_start]**Note technique** : L'héritage a été désactivé sur chaque sous-dossier pour appliquer ces permissions spécifiques. 
+
+## 5. Configuration du poste client (Windows 10)
+[cite_start]Le lecteur réseau a été configuré via PowerShell sur le poste client pour automatiser l'accès. 
+* [cite_start]**Commande utilisée** : 
+  ```powershell
+  New-PSDrive -Name "Z" -PSProvider FileSystem -Root "\\10.10.5.10\Docs" -Persist
+  [cite_start]
